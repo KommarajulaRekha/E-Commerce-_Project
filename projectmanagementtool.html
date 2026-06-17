@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Project Management Tool</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:#f4f6f9;
+padding:20px;
+}
+
+header{
+background:#2c3e50;
+color:white;
+padding:15px;
+text-align:center;
+border-radius:10px;
+}
+
+.container{
+margin-top:20px;
+}
+
+.board{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.column{
+background:white;
+padding:15px;
+width:300px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,.1);
+}
+
+.column h2{
+margin-bottom:15px;
+}
+
+.task{
+background:#ecf0f1;
+padding:10px;
+margin:10px 0;
+border-radius:8px;
+}
+
+button{
+background:#3498db;
+color:white;
+border:none;
+padding:8px 12px;
+margin-top:5px;
+cursor:pointer;
+border-radius:5px;
+}
+
+input, textarea{
+width:100%;
+padding:10px;
+margin:5px 0;
+}
+
+.comment{
+background:white;
+padding:5px;
+margin-top:5px;
+border-radius:5px;
+font-size:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Project Management Tool</h1>
+</header>
+
+<div class="container">
+
+<h2>Create Task</h2>
+
+<input type="text" id="taskTitle"
+placeholder="Task Title">
+
+<input type="text" id="assignedTo"
+placeholder="Assign To">
+
+<button onclick="createTask()">
+Create Task
+</button>
+
+<br><br>
+
+<div class="board">
+
+<div class="column">
+<h2>To Do</h2>
+<div id="todo"></div>
+</div>
+
+<div class="column">
+<h2>In Progress</h2>
+<div id="progress"></div>
+</div>
+
+<div class="column">
+<h2>Done</h2>
+<div id="done"></div>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function createTask(){
+
+let title =
+document.getElementById("taskTitle").value;
+
+let assigned =
+document.getElementById("assignedTo").value;
+
+if(title===""){
+alert("Enter task");
+return;
+}
+
+let task=document.createElement("div");
+
+task.className="task";
+
+task.innerHTML=`
+<h3>${title}</h3>
+<p><b>Assigned:</b> ${assigned}</p>
+
+<button onclick="moveTask(this)">
+Move</button>
+
+<input type="text"
+placeholder="Add Comment">
+
+<button onclick="addComment(this)">
+Comment</button>
+
+<div class="comments"></div>
+`;
+
+document
+.getElementById("todo")
+.appendChild(task);
+
+document.getElementById("taskTitle").value="";
+document.getElementById("assignedTo").value="";
+}
+
+function moveTask(btn){
+
+let task=btn.parentElement;
+
+if(task.parentElement.id==="todo"){
+document.getElementById("progress")
+.appendChild(task);
+}
+
+else if(task.parentElement.id==="progress"){
+document.getElementById("done")
+.appendChild(task);
+}
+}
+
+function addComment(btn){
+
+let input=
+btn.previousElementSibling;
+
+let text=input.value;
+
+if(text==="") return;
+
+let comment=document.createElement("div");
+
+comment.className="comment";
+
+comment.innerText=text;
+
+btn.nextElementSibling
+.appendChild(comment);
+
+input.value="";
+}
+
+</script>
+
+</body>
+</html>
